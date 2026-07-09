@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jinesh K P — Java Full Stack Developer</title>
+<meta name="description" content="Jinesh K P — Technical Lead and Java Full Stack Developer with 6+ years building scalable enterprise systems using Java, Spring Boot, Angular, Docker and Kubernetes.">
+<meta name="theme-color" content="#1b2a4a">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jinesh K P — Java Full Stack Developer">
+<meta property="og:description" content="Technical Lead with 6+ years designing and delivering scalable enterprise systems using Java, Spring Boot, Angular, Docker and Kubernetes.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jinesh K P — Java Full Stack Developer">
+<meta name="twitter:description" content="Technical Lead with 6+ years in Java, Spring Boot, Angular, Docker and Kubernetes.">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231b2a4a'/%3E%3Ctext x='50' y='66' font-family='Georgia,serif' font-size='44' font-weight='600' fill='white' text-anchor='middle'%3EJK%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f8fa;
+    --surface:#ffffff;
+    --ink:#16202e;
+    --ink-soft:#4a5568;
+    --muted:#8a94a6;
+    --navy:#1b2a4a;
+    --navy-deep:#0f1a30;
+    --bronze:#a9762f;
+    --bronze-soft:#c99a52;
+    --line:#e3e7ed;
+    --line-soft:#edf0f4;
+    --serif:'Source Serif 4', Georgia, serif;
+    --sans:'Inter', sans-serif;
+    --maxw:1120px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:var(--navy); color:#fff;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  :focus-visible{outline:2px solid var(--bronze); outline-offset:3px;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+  @media (max-width:600px){ .wrap{padding:0 22px;} }
+
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--line); border-radius:6px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--bronze-soft);}
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    background:rgba(247,248,250,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0 32px;
+    display:flex; align-items:center; justify-content:space-between;
+    height:74px;
+  }
+  .logo{display:flex; align-items:center; gap:11px;}
+  .logo-mark{
+    width:36px; height:36px; border-radius:50%; background:var(--navy);
+    color:#fff; font-family:var(--serif); font-weight:600; font-size:14px;
+    display:flex; align-items:center; justify-content:center; letter-spacing:0.02em;
+  }
+  .logo-text{font-family:var(--serif); font-weight:600; font-size:17px; color:var(--ink); letter-spacing:0.01em;}
+
+  .navlinks{display:flex; gap:34px;}
+  .navlinks a{
+    font-size:13.5px; font-weight:500; color:var(--ink-soft);
+    letter-spacing:0.01em; position:relative; padding:4px 0;
+    transition:color .2s ease;
+  }
+  .navlinks a::after{
+    content:''; position:absolute; left:0; right:0; bottom:-3px; height:1.5px;
+    background:var(--bronze); transform:scaleX(0); transform-origin:left; transition:transform .25s ease;
+  }
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a:hover::after, .navlinks a.active::after{transform:scaleX(1);}
+  .navlinks a.active{color:var(--ink);}
+
+  .navcta{
+    font-size:13px; font-weight:600; color:#fff; background:var(--navy);
+    padding:11px 22px; border-radius:2px; border:1px solid var(--navy);
+    transition:background .2s ease, transform .15s ease;
+  }
+  .navcta:hover{background:var(--navy-deep); transform:translateY(-1px);}
+
+  .navtoggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px;}
+  .navtoggle span{width:22px; height:2px; background:var(--ink);}
+
+  @media (max-width:900px){
+    .navlinks{display:none;}
+    .navcta{display:none;}
+    .navtoggle{display:flex;}
+  }
+
+  .mobile-menu{
+    display:none; position:fixed; top:74px; left:0; right:0; z-index:195;
+    background:var(--surface); border-bottom:1px solid var(--line);
+    padding:8px 32px 24px;
+  }
+  .mobile-menu.open{display:block;}
+  .mobile-menu a{
+    display:block; font-size:15px; font-weight:500; color:var(--ink-soft);
+    padding:14px 2px; border-bottom:1px solid var(--line-soft);
+  }
+  .mobile-menu .navcta{display:inline-block; margin-top:16px;}
+
+  section{padding:110px 0 20px;}
+  #home{padding-top:150px;}
+
+  .eyebrow{
+    font-size:12.5px; font-weight:600; color:var(--bronze);
+    text-transform:uppercase; letter-spacing:0.14em; margin-bottom:16px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::before{content:''; width:28px; height:1.5px; background:var(--bronze);}
+
+  h2.sectitle{
+    font-family:var(--serif); font-weight:600; font-size:clamp(30px,4vw,42px);
+    letter-spacing:-0.01em; margin-bottom:52px; color:var(--ink);
+  }
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  /* ===== HERO ===== */
+  .hero{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:64px; align-items:center;
+  }
+  @media (max-width:920px){ .hero{grid-template-columns:1fr; gap:44px;} }
+
+  .hero-eyebrow{
+    font-size:13px; font-weight:600; color:var(--bronze); text-transform:uppercase;
+    letter-spacing:0.14em; margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow .dot{width:7px; height:7px; border-radius:50%; background:#3d8b5f;}
+
+  h1{
+    font-family:var(--serif); font-weight:600; letter-spacing:-0.01em;
+    font-size:clamp(40px,6vw,60px); line-height:1.08; margin-bottom:18px; color:var(--navy-deep);
+  }
+
+  .hero-role{
+    font-size:clamp(16px,2vw,19px); color:var(--ink-soft); font-weight:500;
+    margin-bottom:24px; padding-bottom:24px; border-bottom:1px solid var(--line);
+    max-width:500px;
+  }
+  .hero-desc{color:var(--ink-soft); font-size:16px; max-width:490px; margin-bottom:36px;}
+
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:44px;}
+  .btn{
+    font-size:14px; font-weight:600; padding:15px 28px; border-radius:2px;
+    display:inline-flex; align-items:center; gap:9px; transition:all .2s ease;
+  }
+  .btn-primary{background:var(--navy); color:#fff; border:1px solid var(--navy);}
+  .btn-primary:hover{background:var(--navy-deep); transform:translateY(-2px); box-shadow:0 10px 24px -10px rgba(15,26,48,0.4);}
+  .btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--navy); transform:translateY(-2px);}
+
+  .hero-stats{display:flex; gap:40px; flex-wrap:wrap;}
+  .hero-stats div strong{
+    display:block; font-family:var(--serif); font-size:26px; font-weight:600; color:var(--navy);
+  }
+  .hero-stats div span{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* Profile card */
+  .profile-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:4px;
+    padding:44px 36px; position:relative; box-shadow:0 30px 60px -34px rgba(15,26,48,0.18);
+  }
+  .profile-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:4px; background:var(--navy);
+  }
+  .profile-avatar{
+    width:88px; height:88px; border-radius:50%; background:var(--navy);
+    color:#fff; font-family:var(--serif); font-weight:600; font-size:32px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:22px;
+  }
+  .profile-card h3{font-family:var(--serif); font-size:22px; font-weight:600; margin-bottom:4px;}
+  .profile-card .role{font-size:13.5px; color:var(--bronze); font-weight:600; margin-bottom:26px;}
+  .profile-row{
+    display:flex; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line-soft);
+    font-size:13.5px;
+  }
+  .profile-row .k{color:var(--muted);}
+  .profile-row .v{color:var(--ink); font-weight:500; text-align:right;}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:60px;}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--ink-soft); margin-bottom:18px; font-size:16px;}
+  .about-grid p strong{color:var(--ink); font-weight:600;}
+  .about-side{border-left:2px solid var(--line); padding-left:28px;}
+  .stat-block{margin-bottom:28px;}
+  .stat-block .num{font-family:var(--serif); font-weight:600; font-size:34px; color:var(--navy);}
+  .stat-block .label{font-size:12.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:2px;}
+
+  /* ===== SKILLS ===== */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:820px){ .skills-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-card{background:var(--surface); padding:28px 26px;}
+  .skill-card .cardhead{
+    font-size:11.5px; font-weight:700; color:var(--navy); text-transform:uppercase;
+    letter-spacing:0.1em; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid var(--line-soft);
+  }
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{
+    font-size:12.5px; color:var(--ink-soft); background:var(--bg);
+    border:1px solid var(--line); padding:7px 13px; border-radius:2px;
+  }
+
+  /* ===== EXPERIENCE ===== */
+  .timeline{border-left:1px solid var(--line); }
+  .tl-item{padding:0 0 46px 34px; position:relative;}
+  .tl-item:last-child{padding-bottom:4px;}
+  .tl-item::before{
+    content:''; position:absolute; left:-6px; top:4px; width:11px; height:11px; border-radius:50%;
+    background:var(--surface); border:2px solid var(--navy);
+  }
+  .tl-item.current::before{background:var(--navy);}
+  .tl-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:4px;}
+  .tl-role{font-family:var(--serif); font-size:20px; font-weight:600; color:var(--ink);}
+  .tl-dates{font-size:12.5px; color:var(--muted); font-weight:500; white-space:nowrap;}
+  .tl-company{font-size:13.5px; color:var(--bronze); font-weight:600; margin-bottom:16px;}
+  .tl-item ul li{
+    color:var(--ink-soft); font-size:14.5px; padding-left:18px; position:relative; margin-bottom:9px;
+  }
+  .tl-item ul li::before{content:'—'; position:absolute; left:0; color:var(--muted);}
+  .tl-tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+  .tl-tags span{font-size:11.5px; color:var(--navy); background:var(--line-soft); padding:5px 11px; border-radius:2px; font-weight:500;}
+
+  /* ===== PROJECTS ===== */
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:760px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{background:var(--surface); padding:30px 28px;}
+  .proj-card .proj-num{font-family:var(--serif); font-size:13px; color:var(--bronze); font-weight:600; margin-bottom:12px;}
+  .proj-card h3{font-family:var(--serif); font-size:18.5px; font-weight:600; margin-bottom:10px; color:var(--ink);}
+  .proj-card p{color:var(--ink-soft); font-size:14.5px; margin-bottom:16px;}
+  .proj-card .pill-row .pill{font-size:11.5px; padding:5px 10px;}
+
+  /* ===== EDUCATION ===== */
+  .edu-list{display:flex; flex-direction:column;}
+  .edu-item{
+    padding:26px 0; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
+  }
+  .edu-item:first-child{border-top:1px solid var(--line);}
+  .edu-item h3{font-family:var(--serif); font-size:18px; font-weight:600; margin-bottom:5px;}
+  .edu-item .school{font-size:13.5px; color:var(--ink-soft);}
+  .edu-item .year{font-size:14px; color:var(--navy); font-weight:600;}
+
+  /* ===== CONTACT ===== */
+  .contact-box{
+    background:var(--navy-deep); border-radius:4px; padding:64px 56px; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .contact-box::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:4px; background:var(--bronze);
+  }
+  .contact-box h2{font-family:var(--serif); font-weight:600; font-size:clamp(28px,4vw,38px); color:#fff; margin-bottom:14px;}
+  .contact-box p{color:#b7c0d1; margin-bottom:36px; max-width:520px; margin-left:auto; margin-right:auto;}
+  .contact-links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .contact-link{
+    display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:500;
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14);
+    padding:13px 20px; border-radius:2px; color:#fff;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .contact-link:hover{transform:translateY(-2px); background:rgba(255,255,255,0.11); border-color:var(--bronze-soft);}
+  .contact-link svg{width:16px; height:16px; flex-shrink:0;}
+
+  footer{text-align:center; padding:44px 24px 56px; font-size:12.5px; color:var(--muted);}
+  footer .accent{color:var(--bronze); font-weight:600;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark">JK</div>
+      <div class="logo-text">Jinesh K P</div>
+    </div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+    </div>
+    <a href="#contact" class="navcta">Get In Touch</a>
+    <button class="navtoggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#contact" class="navcta">Get In Touch</a>
+</div>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span>Open to Technical Lead &amp; Full Stack Roles</div>
+      <h1>Jinesh K P</h1>
+      <div class="hero-role">Technical Lead — Java Full Stack Developer</div>
+      <p class="hero-desc">Six-plus years designing and delivering scalable, high-performance enterprise systems with Java, Spring and cloud-native infrastructure — from architecture through to production.</p>
+      <div class="hero-ctas">
+        <a href="#experience" class="btn btn-primary">View Experience</a>
+        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>6+</strong><span>Years Experience</span></div>
+        <div><strong>5</strong><span>Organizations</span></div>
+        <div><strong>Java 8–21</strong><span>Version Range</span></div>
+      </div>
+    </div>
+
+    <div class="profile-card reveal">
+      <div class="profile-avatar">JK</div>
+      <h3>Jinesh K P</h3>
+      <div class="role">Technical Lead, Infosys</div>
+      <div class="profile-row"><span class="k">Location</span><span class="v">Malappuram, Kerala, IN</span></div>
+      <div class="profile-row"><span class="k">Email</span><span class="v">jineshbhaskarkp@gmail.com</span></div>
+      <div class="profile-row"><span class="k">Phone</span><span class="v">+91 81370 82713</span></div>
+      <div class="profile-row"><span class="k">Focus</span><span class="v">Java · Spring · Kubernetes</span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="eyebrow">About</div>
+    <h2 class="sectitle reveal">Background &amp; Approach</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm a <strong>Technical Lead</strong> currently at Infosys, where I architect Java-based enterprise applications built on microservices. My core toolkit is <strong>Spring Boot, REST APIs and SQL Server</strong>, delivered through Dockerized, Kubernetes-orchestrated pipelines.</p>
+        <p>Over more than six years across Infosys, Quest Global, Marlabs, Regent Global Services and Rapid Techs, I've grown from building JSP/Servlet backends to leading cross-functional teams delivering cloud-native platforms — always with a focus on clean architecture, performance, and maintainable code.</p>
+        <p>Alongside delivery, I mentor junior developers, run code reviews, and stay current with adjacent technologies including Angular, Python and cloud-native tooling.</p>
+      </div>
+      <div class="about-side reveal">
+        <div class="stat-block"><div class="num">6+</div><div class="label">Years in Java &amp; Spring</div></div>
+        <div class="stat-block"><div class="num">5</div><div class="label">Companies, Startup to Enterprise</div></div>
+        <div class="stat-block"><div class="num">2</div><div class="label">Degrees in Computer Science</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="eyebrow">Skills</div>
+    <h2 class="sectitle reveal">Technical Expertise</h2>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="cardhead">Languages</div>
+        <div class="pill-row">
+          <span class="pill">Java 8/11/17/21</span>
+          <span class="pill">Python</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">TypeScript</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cardhead">Frameworks</div>
+        <div class="pill-row">
+          <span class="pill">Spring Boot</span>
+          <span class="pill">Spring MVC</span>
+          <span class="pill">Spring Security</span>
+          <span class="pill">Hibernate</span>
+          <span class="pill">JPA</span>
+          <span class="pill">Microservices</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cardhead">Web &amp; Frontend</div>
+        <div class="pill-row">
+          <span class="pill">Angular</span>
+          <span class="pill">HTML5</span>
+          <span class="pill">CSS3</span>
+          <span class="pill">JSP</span>
+          <span class="pill">Servlets</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cardhead">Databases</div>
+        <div class="pill-row">
+          <span class="pill">MySQL</span>
+          <span class="pill">SQL Server</span>
+          <span class="pill">PostgreSQL (basic)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cardhead">Cloud &amp; DevOps</div>
+        <div class="pill-row">
+          <span class="pill">AWS</span>
+          <span class="pill">Docker</span>
+          <span class="pill">Kubernetes</span>
+          <span class="pill">Jenkins</span>
+          <span class="pill">Git</span>
+          <span class="pill">CI/CD</span>
+          <span class="pill">SonarQube</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cardhead">Tools &amp; Collaboration</div>
+        <div class="pill-row">
+          <span class="pill">JIRA</span>
+          <span class="pill">Confluence</span>
+          <span class="pill">Bitbucket</span>
+          <span class="pill">Postman</span>
+          <span class="pill">Swagger</span>
+          <span class="pill">IntelliJ IDEA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="eyebrow">Experience</div>
+    <h2 class="sectitle reveal">Career History</h2>
+
+    <div class="timeline">
+      <div class="tl-item current reveal">
+        <div class="tl-head">
+          <div class="tl-role">Technical Lead</div>
+          <div class="tl-dates">Oct 2024 – Present</div>
+        </div>
+        <div class="tl-company">Infosys</div>
+        <ul>
+          <li>Leading development and architecture of Java-based enterprise applications with microservices architecture</li>
+          <li>Designing and implementing solutions using Spring Boot, REST APIs, and SQL Server</li>
+          <li>Managing CI/CD pipelines, Kubernetes deployments, and Dockerized services</li>
+          <li>Collaborating with cross-functional teams to enhance scalability and performance</li>
+          <li>Mentoring junior developers and ensuring adherence to clean code and best practices</li>
+        </ul>
+        <div class="tl-tags"><span>Spring Boot</span><span>Kubernetes</span><span>SQL Server</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <div class="tl-role">Senior Software Engineer</div>
+          <div class="tl-dates">May 2022 – Oct 2024</div>
+        </div>
+        <div class="tl-company">Quest Global</div>
+        <ul>
+          <li>Developed and deployed enterprise-grade services using Java 17, Spring Boot, and Docker</li>
+          <li>Built RESTful APIs and implemented integration services for internal platforms</li>
+          <li>Managed Kubernetes-based deployments and contributed to microservice orchestration</li>
+          <li>Collaborated with stakeholders to design solutions meeting business and security requirements</li>
+        </ul>
+        <div class="tl-tags"><span>Java 17</span><span>Docker</span><span>REST APIs</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <div class="tl-role">Software Engineer</div>
+          <div class="tl-dates">Aug 2021 – Apr 2022</div>
+        </div>
+        <div class="tl-company">Marlabs Inc.</div>
+        <ul>
+          <li>Developed backend services using Spring Boot and Hibernate</li>
+          <li>Enhanced system performance by optimizing database queries and caching</li>
+          <li>Supported migration from legacy systems to Spring-based applications</li>
+        </ul>
+        <div class="tl-tags"><span>Spring Boot</span><span>Hibernate</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <div class="tl-role">Spring Boot Developer</div>
+          <div class="tl-dates">Oct 2020 – Aug 2021</div>
+        </div>
+        <div class="tl-company">Regent Global Services</div>
+        <ul>
+          <li>Designed APIs and handled business logic using Spring Boot and MySQL</li>
+          <li>Worked on deploying applications on Digital Ocean with Docker containers</li>
+        </ul>
+        <div class="tl-tags"><span>MySQL</span><span>Digital Ocean</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <div class="tl-role">Project Engineer</div>
+          <div class="tl-dates">Mar 2019 – Jul 2020</div>
+        </div>
+        <div class="tl-company">Rapid Techs</div>
+        <ul>
+          <li>Involved in the development of web-based applications using JSP, Servlets, and MySQL</li>
+          <li>Supported QA and deployment teams during project delivery</li>
+        </ul>
+        <div class="tl-tags"><span>JSP</span><span>Servlets</span><span>MySQL</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="eyebrow">Projects</div>
+    <h2 class="sectitle reveal">Selected Work</h2>
+    <div class="proj-grid reveal">
+      <div class="proj-card">
+        <div class="proj-num">01</div>
+        <h3>Enterprise Microservices Platform</h3>
+        <p>Led architecture and delivery of Java-based enterprise applications built on microservices, with Kubernetes-orchestrated, Dockerized deployments — at Infosys.</p>
+        <div class="pill-row"><span class="pill">Spring Boot</span><span class="pill">Kubernetes</span><span class="pill">SQL Server</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">02</div>
+        <h3>Internal Platform Integration Services</h3>
+        <p>Built RESTful APIs and integration services connecting internal platforms, running on Java 17 and Spring Boot with containerized, orchestrated delivery — at Quest Global.</p>
+        <div class="pill-row"><span class="pill">Java 17</span><span class="pill">Docker</span><span class="pill">REST APIs</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">03</div>
+        <h3>Legacy-to-Spring Migration</h3>
+        <p>Rebuilt backend services in Spring Boot and Hibernate, optimizing database queries and caching while migrating legacy systems onto a modern stack — at Marlabs Inc.</p>
+        <div class="pill-row"><span class="pill">Hibernate</span><span class="pill">Spring Boot</span><span class="pill">Caching</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">04</div>
+        <h3>Containerized API Backend</h3>
+        <p>Designed core business-logic APIs on Spring Boot and MySQL, deployed to Digital Ocean inside Docker containers — at Regent Global Services.</p>
+        <div class="pill-row"><span class="pill">Spring Boot</span><span class="pill">MySQL</span><span class="pill">Docker</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="eyebrow">Education</div>
+    <h2 class="sectitle reveal">Academic Profile</h2>
+    <div class="edu-list reveal">
+      <div class="edu-item">
+        <div>
+          <h3>Bachelor of Computer Application (BCA)</h3>
+          <div class="school">IGNOU</div>
+        </div>
+        <div class="year">2024</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <h3>Diploma in Computer Engineering</h3>
+          <div class="school">Technical Kerala</div>
+        </div>
+        <div class="year">2017</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="eyebrow">Contact</div>
+    <div class="contact-box reveal">
+      <h2>Let's build something reliable.</h2>
+      <p>Open to Technical Lead and Java Full Stack roles, as well as consulting engagements. Based in Malappuram, Kerala — working across time zones.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:jineshbhaskarkp@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" stroke-linejoin="round"/><path d="M4 6l8 7 8-7" stroke-linejoin="round"/></svg>
+          jineshbhaskarkp@gmail.com
+        </a>
+        <a class="contact-link" href="tel:+918137082713">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.36 1.78.7 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.27a2 2 0 0 1 2.11-.45c.82.34 1.7.58 2.6.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 81370 82713
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/jinesh-k-p-381722151/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9h4v2c1-1.5 2.5-2.5 4.5-2.5 3.5 0 5.5 2 5.5 6.5V21h-4v-6c0-1.7-.6-2.5-2-2.5-1.4 0-2 1-2 2.5v6h-6z"/></svg>
+          LinkedIn
+        </a>
+        <a class="contact-link" href="https://github.com/JINESHBHASKAR" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          GitHub
+        </a>
+        <a class="contact-link" href="#home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Malappuram, Kerala, IN
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Jinesh K P — Java Full Stack Developer, based in <span class="accent">Malappuram, Kerala</span>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  revealEls.forEach(el => io.observe(el));
+
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinkEls = document.querySelectorAll('.navlinks a');
+  const navIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.getAttribute('id');
+        navLinkEls.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector('.navlinks a[href="#' + id + '"]');
+        if(link) link.classList.add('active');
+      }
+    });
+  }, {threshold:0.4});
+  sections.forEach(s => navIO.observe(s));
+</script>
+
+</body>
+</html>
